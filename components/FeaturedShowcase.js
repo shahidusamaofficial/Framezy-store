@@ -100,7 +100,10 @@ function Spotlight({ product, index, total }) {
       </motion.div>
 
       <motion.div
-        style={{ y: textY, opacity: textOpacity }}
+        style={{
+          y: prefersReducedMotion ? 0 : textY,
+          opacity: prefersReducedMotion ? 1 : textOpacity,
+        }}
         className={`flex flex-col gap-5 ${isLeft ? "md:order-2" : "md:order-1"}`}
       >
         <span className="text-xs uppercase tracking-[0.3em] text-gold">

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useScroll, useSpring } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 
 /**
  * A thin gold gradient bar fixed to the very top of the viewport that
@@ -13,11 +13,13 @@ import { motion, useScroll, useSpring } from "framer-motion";
  */
 export default function ScrollProgressBar() {
   const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, {
+  const prefersReducedMotion = useReducedMotion();
+  const springScaleX = useSpring(scrollYProgress, {
     stiffness: 120,
     damping: 24,
     restDelta: 0.001,
   });
+  const scaleX = prefersReducedMotion ? scrollYProgress : springScaleX;
 
   return (
     <motion.div
