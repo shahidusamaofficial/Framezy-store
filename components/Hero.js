@@ -38,9 +38,9 @@ export default function Hero() {
         <p className="mb-4 text-sm font-medium" style={{ color: "rgba(250,250,250,0.6)" }}>Pakistan's frame drop of the season</p>
         <h1 className="text-massive" style={{ color: "#fafafa" }}>Walls that <span className="font-bold">feel like you.</span></h1>
         <p className="mx-auto mt-6 max-w-xl text-lg" style={{ color: "rgba(250,250,250,0.6)" }}>Gallery-grade prints, built to survive monsoon humidity. Honest prices, delivered anywhere in Pakistan.</p>
-        <div className="mt-10 flex items-center gap-4">
-          <Link href="/shop" className="inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-medium transition hover:scale-105" style={{ background: "#fafafa", color: "#0a0a0b" }}>Shop the Collection →</Link>
-          <Link href="/shop" className="text-sm font-medium transition hover:opacity-80" style={{ color: "rgba(250,250,250,0.6)" }}>Browse categories ›</Link>
+        <div className="mt-10 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-4">
+          <Link href="/shop" className="inline-flex justify-center rounded-full px-7 py-3 text-sm font-medium transition hover:scale-[1.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" style={{ background: "#fafafa", color: "#0a0a0b" }}>Shop the collection</Link>
+          <Link href="/shop" className="inline-flex justify-center rounded-full border border-white/35 px-7 py-3 text-sm font-medium text-white transition hover:border-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Browse categories</Link>
         </div>
       </motion.div>
     </section>

@@ -3,6 +3,7 @@ import ProductGrid from "@/components/ProductGrid";
 import HomeCTA from "@/components/HomeCTA";
 import { getProducts } from "@/lib/catalog";
 import { SITE_NAME, SITE_DESCRIPTION } from "@/lib/site-config";
+import { getPriceRange } from "@/lib/pricing";
 
 export const revalidate = 60;
 
@@ -15,20 +16,23 @@ export const metadata = {
 export default async function Home() {
   const products = await getProducts();
   const bestsellers = products.slice(0, 8);
+  const startingPrice = products.length
+    ? Math.min(...products.map((product) => getPriceRange(product).min))
+    : null;
 
   return (
     <main>
       <Hero />
 
-      <div className="flex justify-center gap-12 border-y border-cream/5 py-8">
+      <div className="grid grid-cols-2 gap-x-4 gap-y-6 border-y border-cream/5 px-4 py-7 sm:flex sm:justify-center sm:gap-12 sm:py-8">
         {[
           { v: "4 sizes", l: "A4 - A2" },
-          { v: "Rs. 1,850+", l: "Starting price" },
+          { v: startingPrice == null ? "Explore the collection" : `From Rs. ${Math.round(startingPrice).toLocaleString("en-PK")}`, l: "Starting price" },
           { v: "5-7 days", l: "Delivery in PK" },
           { v: "COD", l: "Available" },
         ].map((s) => (
           <div key={s.l} className="text-center">
-            <div className="text-lg font-semibold">{s.v}</div>
+            <div className="text-base font-semibold sm:text-lg">{s.v}</div>
             <div className="mt-1 text-xs text-cream/40">{s.l}</div>
           </div>
         ))}
