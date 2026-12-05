@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
@@ -58,6 +58,7 @@ export default function FeaturedShowcase({ products = [] }) {
 
 function Spotlight({ product, index, total }) {
   const ref = useRef(null);
+  const prefersReducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start end", "end start"],
@@ -77,7 +78,11 @@ function Spotlight({ product, index, total }) {
     >
       {/* Image — clean, no wrappers. Link is the positioned ancestor. */}
       <motion.div
-        style={{ y: imgY }}
+        style={{ y: prefersReducedMotion ? 0 : imgY }}
+        initial={prefersReducedMotion ? false : { opacity: 0, clipPath: "inset(8% 8% 8% 8% round 24px)" }}
+        whileInView={prefersReducedMotion ? undefined : { opacity: 1, clipPath: "inset(0% 0% 0% 0% round 24px)" }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
         className={`relative aspect-[4/5] w-full overflow-hidden rounded-2xl ${
           isLeft ? "md:order-1" : "md:order-2"
         }`}
@@ -88,7 +93,7 @@ function Spotlight({ product, index, total }) {
             alt={product.name}
             fill
             sizes="(max-width: 768px) 100vw, 50vw"
-            className="object-cover transition-transform duration-700 hover:scale-105"
+            className="object-cover transition-transform duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.06]"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-ink/40 via-transparent to-transparent" />
         </Link>

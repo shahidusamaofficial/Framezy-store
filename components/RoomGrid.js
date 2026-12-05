@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { RevealGroup, RevealItem } from "@/components/Reveal";
 import { Sofa, BedDouble, Baby, Briefcase, UtensilsCrossed } from "lucide-react";
 
 const ROOM_ICONS = {
@@ -20,23 +21,25 @@ export default function RoomGrid({ rooms }) {
         </p>
       </div>
 
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5">
+      <RevealGroup className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-5">
         {rooms.map((room) => {
           const Icon = ROOM_ICONS[room.slug];
           return (
+            <RevealItem key={room.slug}>
             <Link
-              key={room.slug}
               href={`/shop?room=${room.slug}`}
-              className="glass group flex flex-col items-center gap-3 rounded-2xl px-4 py-8 text-center transition hover:-translate-y-1 hover:shadow-lift"
+              className="glass group relative flex h-full flex-col items-center gap-3 overflow-hidden rounded-2xl px-4 py-8 text-center transition-all duration-500 hover:-translate-y-2 hover:border-gold/25 hover:shadow-lift focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
             >
-              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-gold/10 text-gold transition group-hover:bg-gold group-hover:text-ink">
+              <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-br from-gold/10 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+              <span className="relative flex h-14 w-14 items-center justify-center rounded-full bg-gold/10 text-gold transition-all duration-500 group-hover:scale-110 group-hover:rotate-[-6deg] group-hover:bg-gold group-hover:text-ink">
                 {Icon && <Icon size={24} />}
               </span>
-              <span className="font-display text-base text-cream">{room.name}</span>
+              <span className="relative font-display text-base text-cream transition-transform duration-300 group-hover:translate-y-0.5">{room.name}</span>
             </Link>
+            </RevealItem>
           );
         })}
-      </div>
+      </RevealGroup>
     </section>
   );
 }

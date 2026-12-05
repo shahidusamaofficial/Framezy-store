@@ -32,23 +32,30 @@ export default function ProductCard({ product }) {
       >
         <Link
           href={`/product/${product.slug}`}
-          className="relative aspect-square w-full overflow-hidden rounded-2xl bg-cream/5"
+          className="relative aspect-square w-full overflow-hidden rounded-2xl bg-cream/5 ring-1 ring-cream/5 transition-shadow duration-500 group-hover:shadow-[0_24px_60px_rgba(0,0,0,0.22)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold"
         >
           {!imageLoaded && (
             <div className="absolute inset-0 animate-pulse bg-cream/5" />
           )}
           {product.image && (
-            <Image
-              src={product.image}
-              alt={product.name}
-              fill
-              sizes="(max-width: 768px) 50vw, 280px"
-              onLoad={() => setImageLoaded(true)}
-              className={`object-cover transition duration-500 group-hover:scale-105 ${
-                imageLoaded ? "opacity-100" : "opacity-0"
-              }`}
-            />
+            <motion.div
+              className="absolute inset-0"
+              initial={false}
+              animate={{ scale: imageLoaded ? 1 : 1.045, opacity: imageLoaded ? 1 : 0 }}
+              whileHover={prefersReducedMotion ? undefined : { scale: 1.055 }}
+              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <Image
+                src={product.image}
+                alt={product.name}
+                fill
+                sizes="(max-width: 768px) 50vw, 280px"
+                onLoad={() => setImageLoaded(true)}
+                className="object-cover"
+              />
+            </motion.div>
           )}
+          <span aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-white/10 opacity-50 transition-opacity duration-500 group-hover:opacity-100" />
           {discountPct > 0 && (
             <span className="absolute left-3 top-3 rounded-full bg-clay px-2.5 py-1 text-[10px] font-semibold text-ink">
               -{discountPct}%
@@ -61,7 +68,7 @@ export default function ProductCard({ product }) {
                 e.preventDefault();
                 setQuickViewOpen(true);
               }}
-              className="pointer-events-auto flex items-center gap-1.5 rounded-full bg-ink/90 px-4 py-2 text-xs font-medium text-cream backdrop-blur-sm transition-colors duration-200 hover:bg-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="pointer-events-auto flex items-center gap-1.5 rounded-full bg-ink/90 px-4 py-2 text-xs font-medium text-cream shadow-lg backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:bg-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <Eye size={13} /> Quick View
             </button>

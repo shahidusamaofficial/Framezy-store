@@ -9,6 +9,7 @@ import WhatsAppFloatingButton from "@/components/WhatsAppFloatingButton";
 import CartToast from "@/components/CartToast";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import SiteStructuredData from "@/components/SiteStructuredData";
+import ScrollProgressBar from "@/components/ScrollProgressBar";
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION } from "@/lib/site-config";
 
 const CartDrawer = dynamic(() => import("@/components/CartDrawer"), { ssr: false });
@@ -42,6 +43,7 @@ export default function RootLayout({ children }) {
       <body className="bg-ink text-cream antialiased" suppressHydrationWarning>
         <SiteStructuredData />
         <CartProvider>
+          <ScrollProgressBar />
           <div className="flex min-h-screen flex-col">
             <Navbar />
             <main className="flex-1">{children}</main>
