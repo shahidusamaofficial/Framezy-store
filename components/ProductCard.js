@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import dynamic from "next/dynamic";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { Eye, Star } from "lucide-react";
 import { formatPKR } from "@/lib/cart-context";
 import { getPriceRange } from "@/lib/pricing";
@@ -15,6 +15,7 @@ const QuickView = dynamic(() => import("./QuickView"), { ssr: false });
 export default function ProductCard({ product }) {
   const [quickViewOpen, setQuickViewOpen] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
   const discountPct = product.compareAt
     ? Math.round(100 - (product.price / product.compareAt) * 100)
     : 0;
@@ -25,8 +26,9 @@ export default function ProductCard({ product }) {
     <>
       <motion.div
         className="group flex flex-col"
-        whileHover={{ y: -4 }}
-        transition={{ type: "spring", stiffness: 300, damping: 20 }}
+        whileHover={prefersReducedMotion ? undefined : { y: -5 }}
+        whileTap={prefersReducedMotion ? undefined : { scale: 0.99 }}
+        transition={prefersReducedMotion ? undefined : { type: "spring", stiffness: 300, damping: 22 }}
       >
         <Link
           href={`/product/${product.slug}`}
@@ -53,13 +55,13 @@ export default function ProductCard({ product }) {
             </span>
           )}
           {/* Quick view button */}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-center pb-3 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 translate-y-3">
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex translate-y-0 justify-center pb-3 opacity-100 transition-all duration-300 group-focus-within:translate-y-0 group-focus-within:opacity-100 sm:translate-y-3 sm:opacity-0 sm:group-hover:translate-y-0 sm:group-hover:opacity-100">
             <button
               onClick={(e) => {
                 e.preventDefault();
                 setQuickViewOpen(true);
               }}
-              className="pointer-events-auto flex items-center gap-1.5 rounded-full bg-ink/90 px-4 py-2 text-xs font-medium text-cream backdrop-blur-sm transition hover:bg-ink"
+              className="pointer-events-auto flex items-center gap-1.5 rounded-full bg-ink/90 px-4 py-2 text-xs font-medium text-cream backdrop-blur-sm transition-colors duration-200 hover:bg-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <Eye size={13} /> Quick View
             </button>

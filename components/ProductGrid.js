@@ -1,10 +1,11 @@
 import ProductCard from "./ProductCard";
-import { RevealGroup, RevealItem } from "@/components/Reveal";
+import Reveal, { RevealGroup, RevealItem } from "@/components/Reveal";
 
-export default function ProductGrid({ title, subtitle, products, eyebrow }) {
+export default function ProductGrid({ title, subtitle, products, eyebrow, id }) {
   return (
-    <section className="mx-auto max-w-6xl px-6 py-20">
+    <section id={id} className="mx-auto max-w-6xl px-6 py-20">
       {(title || eyebrow) && (
+        <Reveal>
         <div className="mb-12 text-center">
           {eyebrow && (
             <p className="mb-2 text-xs font-medium uppercase tracking-wide text-cream/40">
@@ -20,6 +21,7 @@ export default function ProductGrid({ title, subtitle, products, eyebrow }) {
             <p className="mt-2 text-sm text-cream/40">{subtitle}</p>
           )}
         </div>
+        </Reveal>
       )}
       <RevealGroup className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
         {products.map((p) => (

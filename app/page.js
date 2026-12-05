@@ -4,6 +4,7 @@ import HomeCTA from "@/components/HomeCTA";
 import { getProducts } from "@/lib/catalog";
 import { SITE_NAME, SITE_DESCRIPTION } from "@/lib/site-config";
 import { getPriceRange } from "@/lib/pricing";
+import { RevealGroup, RevealItem } from "@/components/Reveal";
 
 export const revalidate = 60;
 
@@ -24,32 +25,35 @@ export default async function Home() {
     <main>
       <Hero />
 
-      <div className="grid grid-cols-2 gap-x-4 gap-y-6 border-y border-cream/5 px-4 py-7 sm:flex sm:justify-center sm:gap-12 sm:py-8">
+      <RevealGroup className="grid grid-cols-2 gap-x-4 gap-y-6 border-y border-cream/5 px-4 py-7 sm:flex sm:justify-center sm:gap-12 sm:py-8">
         {[
           { v: "4 sizes", l: "A4 - A2" },
           { v: startingPrice == null ? "Explore the collection" : `From Rs. ${Math.round(startingPrice).toLocaleString("en-PK")}`, l: "Starting price" },
           { v: "5-7 days", l: "Delivery in PK" },
           { v: "COD", l: "Available" },
         ].map((s) => (
-          <div key={s.l} className="text-center">
+          <RevealItem key={s.l} className="text-center">
             <div className="text-base font-semibold sm:text-lg">{s.v}</div>
             <div className="mt-1 text-xs text-cream/40">{s.l}</div>
-          </div>
+          </RevealItem>
         ))}
-      </div>
+      </RevealGroup>
 
       <ProductGrid
         eyebrow="Featured pieces"
         title="The ones worth building a room around."
         products={bestsellers}
+        id="featured"
       />
 
       <section className="border-y border-cream/5 py-12">
-        <div className="mx-auto flex max-w-4xl flex-wrap justify-center gap-3">
+        <RevealGroup className="mx-auto flex max-w-4xl flex-wrap justify-center gap-3 px-5">
           {["Cash on Delivery","JazzCash - Easypaisa","WhatsApp ordering","Ships from Lahore","Secure packaging"].map((t) => (
-            <span key={t} className="rounded-full border border-cream/10 px-4 py-2 text-xs text-cream/60">{t}</span>
+            <RevealItem key={t}>
+              <span className="inline-block rounded-full border border-cream/10 px-4 py-2 text-xs text-cream/60 transition-colors duration-300 hover:border-gold/40 hover:text-cream">{t}</span>
+            </RevealItem>
           ))}
-        </div>
+        </RevealGroup>
       </section>
 
       <HomeCTA />

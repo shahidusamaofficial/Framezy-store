@@ -1,16 +1,17 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 // Original single-block reveal — unchanged, still used by every existing
 // section (Hero, ProductGrid wrapper, CategoryGrid wrapper, etc).
 export default function Reveal({ children, delay = 0 }) {
+  const prefersReducedMotion = useReducedMotion();
   return (
     <motion.div
-      initial={{ opacity: 0, y: 32 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 32 }}
+      whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.7, ease: "easeOut", delay }}
+      transition={prefersReducedMotion ? undefined : { duration: 0.7, ease: "easeOut", delay }}
     >
       {children}
     </motion.div>
@@ -33,11 +34,12 @@ const itemVariants = {
 };
 
 export function RevealGroup({ children, className }) {
+  const prefersReducedMotion = useReducedMotion();
   return (
     <motion.div
       className={className}
       variants={groupVariants}
-      initial="hidden"
+      initial={prefersReducedMotion ? "show" : "hidden"}
       whileInView="show"
       viewport={{ once: true, margin: "-60px" }}
     >
